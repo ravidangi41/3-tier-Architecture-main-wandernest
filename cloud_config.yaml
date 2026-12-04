@@ -1,0 +1,107 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+
+packages:
+  - ca-certificates
+  - curl
+  - jq
+  - unzip
+  - netcat-openbsd
+
+write_files:
+  - path: /etc/server.conf
+    owner: root:root
+    permissions: "0600"
+    content: |
+      {
+        "user": "${user}",
+        "password": "${password}",
+        "database": "${database}",
+        "netloc": "${hostname}:${port}"
+      }
+
+  - path: /opt/wandernest-frontend/index.html.b64
+    owner: root:root
+    permissions: "0600"
+    content: ${frontend_index_b64}
+
+  - path: /opt/wandernest-frontend/styles.css.b64
+    owner: root:root
+    permissions: "0600"
+    content: ${frontend_css_b64}
+
+  - path: /opt/wandernest-frontend/app.js.b64
+    owner: root:root
+    permissions: "0600"
+    content: ${frontend_js_b64}
+
+  - path: /usr/local/bin/bootstrap-wandernest.sh
+    owner: root:root
+    permissions: "0750"
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      mkdir -p /opt
+      curl --retry 5 --retry-delay 4 --retry-all-errors -fsSL \
+        https://github.com/scottwinkler/vanilla-webserver-src/releases/download/v0.1.1/deployment.zip \
+        -o /tmp/deployment.zip
+      unzip -oq /tmp/deployment.zip -d /opt
+
+      if [[ ! -x /opt/deployment/server ]]; then
+        if [[ -f /opt/deployment/server ]]; then chmod 0755 /opt/deployment/server; fi
+      fi
+      if [[ ! -f /opt/deployment/server ]]; then
+        echo "ERROR: upstream deployment.zip does not contain deployment/server" >&2
+        exit 1
+      fi
+
+      mkdir -p /opt/deployment/public
+      base64 -d /opt/wandernest-frontend/index.html.b64 > /opt/deployment/public/index.html
+      base64 -d /opt/wandernest-frontend/styles.css.b64 > /opt/deployment/public/styles.css
+      base64 -d /opt/wandernest-frontend/app.js.b64 > /opt/deployment/public/app.js
+      chmod 0644 /opt/deployment/public/index.html /opt/deployment/public/styles.css /opt/deployment/public/app.js
+      chmod 0755 /opt/deployment/server
+
+      # The RDS resource is provisioned before the application module, but may
+      # need a short period before accepting TCP connections.
+      DB_HOST="${hostname}"
+      DB_PORT="${port}"
+      for attempt in $(seq 1 60); do
+        if nc -z -w 2 "$DB_HOST" "$DB_PORT"; then
+          break
+        fi
+        echo "Waiting for RDS at $DB_HOST:$DB_PORT (attempt $attempt/60)"
+        sleep 5
+      done
+      if ! nc -z -w 3 "$DB_HOST" "$DB_PORT"; then
+        echo "ERROR: RDS did not become reachable in 5 minutes" >&2
+        exit 1
+      fi
+
+  - path: /etc/systemd/system/wandernest.service
+    owner: root:root
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=WanderNest travel frontend with original Go API backend
+      Wants=network-online.target
+      After=network-online.target
+
+      [Service]
+      Type=simple
+      WorkingDirectory=/opt
+      ExecStart=/opt/deployment/server
+      Restart=on-failure
+      RestartSec=8
+      User=root
+      Environment=GIN_MODE=release
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - [bash, /usr/local/bin/bootstrap-wandernest.sh]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, wandernest.service]

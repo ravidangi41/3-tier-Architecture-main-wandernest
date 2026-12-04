@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123d35" />
+  <meta name="description" content="WanderNest — thoughtfully designed holidays, handpicked stays and memorable journeys." />
+  <title>WanderNest | Find your somewhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="announcement">A little more wonder in every journey <span>✦</span> Curated escapes from India and beyond</div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="WanderNest home"><span class="brand-mark">W</span><span>WanderNest<small>TRAVEL CO.</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#destinations">Destinations</a><a href="#experiences">Experiences</a><a href="#why-us">Why WanderNest</a>
+    </nav>
+    <div class="header-actions"><span class="help-line">Need help? <strong>Talk to a travel expert</strong></span><button class="button button-dark button-small" id="addPackageBtn">＋ Add a tour</button><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Tropical coastline and turquoise sea"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow light"><span></span> YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1>Find your<br/><em>somewhere.</em></h1>
+        <p>Not just a holiday. A story you’ll bring home. Discover thoughtfully planned escapes, made around the way you love to travel.</p>
+        <a class="button button-cream" href="#destinations">Explore journeys <span>↗</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span><span>Journeys made memorable<br/><b>One thoughtful detail at a time</b></span></div>
+      </div>
+      <div class="hero-caption">THE WORLD IS WIDE. LET’S MAKE IT YOURS.</div>
+    </section>
+
+    <section class="search-wrap" aria-label="Find a trip">
+      <form class="search-panel" id="searchForm">
+        <label><span>WHERE TO?</span><input id="searchInput" type="search" placeholder="Search a destination" /></label>
+        <label><span>TRIP STYLE</span><select id="styleFilter"><option value="all">Any experience</option><option>Beach</option><option>Adventure</option><option>Culture</option><option>Romantic</option><option>Family</option></select></label>
+        <label><span>YOUR BUDGET</span><select id="budgetFilter"><option value="all">Any budget</option><option value="budget">Under ₹30,000</option><option value="mid">₹30,000 – ₹60,000</option><option value="premium">Above ₹60,000</option></select></label>
+        <button class="button button-accent" type="submit">Find my escape <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="section intro-section" id="destinations">
+      <div class="section-heading"><div><div class="eyebrow"><span></span> A WORLD OF POSSIBILITIES</div><h2>Go where you<br/><em>feel most alive.</em></h2></div><p>From slow island mornings to city nights that never end, find a journey that feels like it was made just for you.</p></div>
+      <div class="destination-strip">
+        <a class="destination-tile" href="#packages" data-destination="Bali"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85" alt="Bali temple and tropical landscape"/><span class="tile-label">INDONESIA</span><b>Bali</b><span class="tile-arrow">↗</span></a>
+        <a class="destination-tile" href="#packages" data-destination="Maldives"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85" alt="Maldives overwater villas"/><span class="tile-label">INDIAN OCEAN</span><b>Maldives</b><span class="tile-arrow">↗</span></a>
+        <a class="destination-tile" href="#packages" data-destination="Dubai"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85" alt="Dubai skyline"/><span class="tile-label">UNITED ARAB EMIRATES</span><b>Dubai</b><span class="tile-arrow">↗</span></a>
+        <a class="destination-tile" href="#packages" data-destination="Singapore"><img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=85" alt="Singapore Marina Bay skyline"/><span class="tile-label">SOUTHEAST ASIA</span><b>Singapore</b><span class="tile-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section packages-section" id="packages">
+      <div class="section-heading package-heading"><div><div class="eyebrow"><span></span> HANDPICKED FOR YOU</div><h2>Journeys worth<br/><em>talking about.</em></h2></div><div class="heading-right"><span id="packageCount">Discover our collection</span><button class="text-button" id="clearFilters">View all journeys ↗</button></div></div>
+      <div class="api-status" id="apiStatus"><span class="status-dot"></span><span>Connecting to the travel collection…</span></div>
+      <div class="package-grid" id="packageGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>No journeys found</h3><p>Try another destination or clear your filters to see every escape.</p><button class="button button-dark" id="resetSearch">Show all journeys</button></div>
+    </section>
+
+    <section class="experience-band" id="experiences">
+      <div class="experience-photo"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=85" alt="A scenic mountain lake surrounded by green hills"/></div>
+      <div class="experience-copy"><div class="eyebrow light"><span></span> MORE THAN A CHECKLIST</div><h2>Travel deeper.<br/><em>Feel everything.</em></h2><p>Local flavours, hidden corners, unhurried afternoons and the kind of views that make you put your phone away. We believe the best trips leave room for the unexpected.</p><a class="button button-cream" href="#packages">Find your kind of adventure <span>↗</span></a></div>
+    </section>
+
+    <section class="section why-section" id="why-us"><div class="eyebrow"><span></span> THE WANDERNEST WAY</div><h2>Little details. <em>Big memories.</em></h2><div class="benefit-grid"><article><span class="benefit-icon">✳</span><h3>Thoughtfully curated</h3><p>Every stay and experience is selected for the feeling it leaves you with.</p></article><article><span class="benefit-icon">⌁</span><h3>Made around you</h3><p>Flexible journeys that match your pace, your people and your kind of wonder.</p></article><article><span class="benefit-icon">♡</span><h3>Here when you need us</h3><p>Real travel support, from the first idea to the journey home.</p></article></div></section>
+
+    <section class="closing-cta"><div><div class="eyebrow light"><span></span> YOUR NEXT ADVENTURE IS CALLING</div><h2>Let’s make it<br/><em>unforgettable.</em></h2></div><a class="button button-cream" href="#packages">Explore all journeys <span>↗</span></a></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand brand-footer" href="#top"><span class="brand-mark">W</span><span>WanderNest<small>TRAVEL CO.</small></span></a><p>Thoughtful journeys. Beautifully lived.</p><span>© <span id="year"></span> WanderNest Travel Co. · Demo travel application</span></footer>
+
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal modal-wide"><button class="modal-close" data-close="detailModal" aria-label="Close">×</button><div id="detailContent"></div></div></div>
+  <div class="modal-backdrop hidden" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="formTitle"><div class="modal"><button class="modal-close" data-close="packageModal" aria-label="Close">×</button><div class="eyebrow"><span></span> COLLECTION MANAGEMENT</div><h2 id="formTitle">Add a new <em>journey.</em></h2><p class="form-intro">Add a tour package to the live collection. It will be saved through the existing application API.</p><form id="packageForm" class="package-form">
+    <label>Package name<input name="name" required maxlength="80" placeholder="e.g. Bali Island Escape"/></label>
+    <div class="form-row"><label>Destination<input name="destination" required placeholder="Bali, Indonesia"/></label><label>Duration<input name="duration" required placeholder="6 Days / 5 Nights"/></label></div>
+    <div class="form-row"><label>Travel style<select name="category"><option>Beach</option><option>Adventure</option><option>Culture</option><option>Romantic</option><option>Family</option></select></label><label>Price (INR)<input name="price" type="number" min="1" required placeholder="48900"/></label></div>
+    <label>Cover image URL<input name="imageURL" type="url" maxlength="240" placeholder="https://images.unsplash.com/..."/></label>
+    <label>Short description<textarea name="description" rows="3" maxlength="500" placeholder="Describe the highlights of this journey..."></textarea></label>
+    <label>What's included<input name="includes" placeholder="Stay, breakfast, airport transfers"/></label>
+    <button class="button button-accent button-full" type="submit">Save to travel collection <span>→</span></button><p class="form-message" id="formMessage" role="status"></p>
+  </form></div></div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

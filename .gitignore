@@ -1,0 +1,23 @@
+# Terraform working directory and downloaded providers
+**/.terraform/*
+
+# Terraform state and plans (may contain credentials/secrets)
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Local secrets and override files
+*.auto.tfvars
+secret*.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
